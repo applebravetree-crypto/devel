@@ -10,15 +10,15 @@
         var month = 8
         var monthList = [12,1,2,3,4,5,6,7,8,9,10,11,12,1]
         var monthNames = ["Diciembre / Dezembro","Enero / Janeiro","Febrero / Fevereiro","Marzo / Março","Abril","Mayo / Maio","Junio / Junho","Julio / Julho","Agosto","Septiembre / Setembro","Octubre / Outubro","Noviembre / Novembro","Diciembre / Dezembro","Enero / Janeiro"]
-        function changeimg(dir) {
-            var mapdiv = document.getElementById("avg_monthly_risk_div");
-            var label = document.getElementById("avg_monthly_label");
+        function changeimg(file,dir) {
+            var mapdiv = document.getElementById("div_" + file + "_mth");
+            var label = document.getElementById("label_" + file + "_mth");
             month=monthList[month+dir]
             var leadZ="0"
             if (month>9) {
                 leadZ=""
             }
-            mapdiv.innerHTML='<img src="images/averagerisk/' + leadZ + month + '.png" alt="" height="720">'
+            mapdiv.innerHTML='<img src="images/' + file + '/' + leadZ + month + '.png" alt="" height="720">'
             label.innerHTML=monthNames[month]
         };
     </script>
@@ -45,29 +45,81 @@
         <h2 id="all_tor_outlooks">All South-American tornado-outlooks since 2026/06/18</h2>
         <img src="images/SouthAmerica_Tornado_Outlook_Total.png" alt="" height="720">
         
-        <h2 id="avg_risk">Average risk level</h2>
-        <p id="avg_monthly_timespan">
+        <h2 id="avgrisk_year">Average risk level</h2>
+        <p id="avgrisk_desc">
+            Sum of all risk levels observed in a given grid-space, divided by amount of outlooks.<br>
             Data: 2026/08/01 &ndash; 2026/11/01 (Excluding days without valid outlook; see <a href="southamerica_riskhistorytable">here</a>)
         </p>
         <p>
-            NAD=0; TRM=1; MSC=2; MDD=3; MYR=4;<br>
+            NAD=0; <b class="TRM">TRM=1</b>; <b class="MSC">MSC=2</b>; <b class="MDD">MDD=3</b>; <b class="MYR">MYR=4</b>;<br>
         </p>
-        <div id="avg_risk_div">
-            <img src="images/averagerisk/YR.png" alt="" height="720">
+        <div id="div_avgrisk_year">
+            <img src="images/avgrisk/YR.png" alt="" height="720">
         </div>
         
-        <h2 id="avg_monthly_risk">Average risk level by month</h2>
+        <h2 id="avgrisk_mth">Average risk level by month</h2>
         <div>
-            <button class="headerSortButton" onclick="changeimg(-1)"><&mdash;</button>
+            <button class="headerSortButton" onclick="changeimg('averagerisk',-1)"><&mdash;</button>
              - 
-            <button class="headerSortButton" onclick="changeimg(1)">&mdash;></button>
+            <button class="headerSortButton" onclick="changeimg('averagerisk',1)">&mdash;></button>
             <br>
         </div>
-        <p id="avg_monthly_label">
+        <p id="label_avgrisk_mth">
             Agosto
         </p>
-        <div id="avg_monthly_risk_div">
-            <img src="images/averagerisk/08.png" alt="" height="720">
+        <div id="div_avgrisk_mth">
+            <img src="images/avgrisk/08.png" alt="" height="720">
+        </div>
+
+        <h2 id="avgtorrisk_year">Average tornado-risk level</h2>
+        <p id="avgtorrisk_desc">
+            Sum of all tornado-risk levels observed in a given grid-space, divided by amount of outlooks.<br>
+            Data: 2026/08/01 &ndash; 2026/11/01 (Excluding days without valid outlook; see <a href="southamerica_riskhistorytable">here</a>)
+        </p>
+        <p>
+            NAD=0; <b class="TRM">TRM=0</b>; <b class="MSC">MSC=1</b>; <b class="MDD">MDD=2</b>; <b class="MYR">MYR=3</b>;<br>
+        </p>
+        <div id="div_avgtorrisk_year">
+            <img src="images/avgtorrisk/YR.png" alt="" height="720">
+        </div>
+        
+        <h2 id="avgtorrisk_mth">Average tornado-risk level by month</h2>
+        <div>
+            <button class="headerSortButton" onclick="changeimg('averagerisk',-1)"><&mdash;</button>
+             - 
+            <button class="headerSortButton" onclick="changeimg('averagerisk',1)">&mdash;></button>
+            <br>
+        </div>
+        <p id="label_avgtorrisk_mth">
+            Agosto
+        </p>
+        <div id="div_avgtorrisk_mth">
+            <img src="images/avgtorrisk/08.png" alt="" height="720">
+        </div>
+        
+        <h2 id="avgcvr_year">Average risk coverage</h2>
+        <p id="avgcvr_desc">
+            Amount of days in which a given grid-space was in a risk (TRM or higher), divided by amount of outlooks.<br>
+        </p>
+        <p>
+            NAD=0; <b class="TRM">TRM=1</b>; <b class="MSC">MSC=1</b>; <b class="MDD">MDD=1</b>; <b class="MYR">MYR=1</b>;<br>
+        </p>
+        <div id="div_avgcvr_year">
+            <img src="images/avgcvr/YR.png" alt="" height="720">
+        </div>
+        
+        <h2 id="avgcvr_mth">Average risk coverage by month</h2>
+        <div>
+            <button class="headerSortButton" onclick="changeimg('avgcvr',-1)"><&mdash;</button>
+             - 
+            <button class="headerSortButton" onclick="changeimg('avgcvr',1)">&mdash;></button>
+            <br>
+        </div>
+        <p id="label_avgcvr_mth">
+            Agosto
+        </p>
+        <div id="div_avgcvr_mth">
+            <img src="images/avgcvr/08.png" alt="" height="720">
         </div>
         
         <h2 id="tornado_severe_weather_forecast_tips forcast_tips">Tornado/severe weather forecast tips</h2>
