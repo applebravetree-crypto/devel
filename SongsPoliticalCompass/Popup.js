@@ -1,32 +1,50 @@
 var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 var genreNames = {
     "pop":"pop",
+    "popular":"popular",
+    "ragtime":"ragtime",
+    "western":"western",
     "hiphop":"hip-hop",
+    "piano":"piano",
     "house":"house",
     "poprock":"pop-rock",
+    "softrock":"soft-rock",
+    "njs":"new-jack-swing",
     "funk":"funk",
     "metal":"metal",
     "pop":"pop",
-    "dancepop":"dance-pop",
     "synthpop":"synth-pop",
+    "country":"country",
     "rock":"rock",
     "dancerock":"dance-rock",
     "countryrock":"country-rock",
     "gothrock":"goth-rock",
     "punk":"punk",
     "postpunk":"post-punk",
+    "grunge":"grunge",
     "newwave":"new-wave",
     "coldwave":"coldwave",
     "walkawaynewwave":"&quot;Walk Away&quot; new-wave",
     "funkrock":"funk-rock",
     "electronic":"electronic",
-    "edm":"EDM",
+    "dance":"dance",
     "disco":"disco",
     "R&B":"R&B",
+    "blues":"blues",
     "soul":"soul",
+    "folk":"folk",
 }
 var linkBySite = {
-    "yt": ["www.youtube.com/watch?v="]
+    "yt": ["youtube.com/watch?v="],
+}
+var artLinkBySite = {
+    "g": ["genius.com/artists/"],
+    "d": ["discogs.com/artist/"],
+    "f": ["facebook.com/"],
+    "yt": ["youtube.com/@"],
+    "lw": ["lostwaves-finest.fandom.com/wiki/"],
+    "b": [".bandcamp.com"],
+    "/": [""],
 }
 function tornadoClicked(e) {
     console.log(e)
