@@ -1,9 +1,9 @@
-/* body {
+body {
     background-color: #0b1d0b;
     color: #bbffbb;
-    font-family: Helvetica, Arial, sans-serif;
+    /* font-family: Helvetica, Arial, sans-serif; */
     text-align: center;
-} */
+}
 .main_div {
     position: absolute;
     width: 60%;
@@ -115,7 +115,7 @@ a.useful_link:hover {
     text-decoration: underline dotted;
 }
 .risk_explain {
-    font-family: Helvetica, Arial, sans-serif;
+    /* font-family: Helvetica, Arial, sans-serif; */
     left: 20%;
     width: 60%;
     position: relative;
@@ -144,7 +144,7 @@ a.useful_link:hover {
     cursor: help;
 }
 table {
-    font-family: 'Helvetica', Arial, sans-serif;
+    /* font-family: 'Helvetica', Arial, sans-serif; */
     border-collapse: collapse;
     width: 100%;
 }
@@ -229,7 +229,7 @@ td.MYR {
     height: 100%;
     color: #ffffff;
     background-color: #333333;
-    font-family: 'Helvetica', Arial, sans-serif;
+    /* font-family: 'Helvetica', Arial, sans-serif; */
 }
 .outlook_ul_img {
     text-align: left;
