@@ -1,0 +1,1 @@
+rock.addData({"type": "Feature","geometry": {"type": "Point","coordinates": [19.28, -31.51]},"properties": {"release":[2008,9,24], "update":[2026,11,3], "title":"Justify", "artists":[["The Rasmus","g"]], "lang":["en"], "genre":"rock", "subgenre":["rock"], "length":245, "link":["yt","Y_fGiWm7Cn4"]}});

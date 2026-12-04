@@ -1,0 +1,1 @@
+rock.addData({"type": "Feature","geometry": {"type": "Point","coordinates": [70.19, -64.46]},"properties": {"release":[1971,11,12], "update":[2026,12,4], "title":"A Horse With No Name", "artists":[["America","g"]], "lang":["en"], "genre":"rock", "subgenre":["softrock","folk"], "length":197, "link":["yt","na47wMFfQCo"]}});

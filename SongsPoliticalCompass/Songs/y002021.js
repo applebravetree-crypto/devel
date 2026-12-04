@@ -1,0 +1,1 @@
+rock.addData({"type": "Feature","geometry": {"type": "Point","coordinates": [-30.03, 43.09]},"properties": {"release":[2021,7,16], "update":[2026,11,4], "title":"Set Me Free", "artists":[["Frozen Tears","d","1532991"]], "lang":["en"], "genre":"rock", "subgenre":["rock"], "length":278, "link":["yt","0N1m-bXOQnA"]}});

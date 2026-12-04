@@ -1,0 +1,1 @@
+poprock.addData({"type": "Feature","geometry": {"type": "Point","coordinates": [18.91, -41.2]},"properties": {"release":[1990,1,-99], "update":[2026,11,29], "title":"Here's Where The Story Ends", "artists":[["The Sundays","g"]], "lang":["en"], "genre":"poprock", "subgenre":["poprock"], "length":228, "link":["yt","FHsip5xOenQ"]}});

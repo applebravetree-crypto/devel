@@ -1,0 +1,1 @@
+poprock.addData({"type": "Feature","geometry": {"type": "Point","coordinates": [64.94, -26.2]},"properties": {"release":[1969,3,-99], "update":[2026,11,1], "title":"My Way", "artists":[["Frank Sinatra","g"]], "lang":["en"], "genre":"poprock", "subgenre":["poprock"], "length":273, "link":["yt","qQzdAsjWGPg"]}});
