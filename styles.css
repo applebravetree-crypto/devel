@@ -40,12 +40,12 @@ table {
     border-collapse: collapse;
 }
 td, th {
-    background-color: #202434;
-    border: 1px solid #779988;
+    background-color: #1A1E1E;
+    border: 1px solid #BBFFBB;
     border-collapse: collapse;
     padding: 6px
 }
 th {
-    background-color: #303343;
+    background-color: #2B2E3E;
 }
 
