@@ -94,7 +94,7 @@ table.loc_bar {
 hr {
     border-color: #bbffbb;
 }
-a {
+/* a {
     color: #bbbbff;
     text-decoration: underline;
 }
@@ -113,7 +113,7 @@ a.useful_link {
 a.useful_link:hover {
     color: #bbbbff;
     text-decoration: underline dotted;
-}
+} */
 .risk_explain {
     /* font-family: Helvetica, Arial, sans-serif; */
     left: 20%;
@@ -148,7 +148,7 @@ table {
     border-collapse: collapse;
     width: 100%;
 }
-th {
+/* th {
     color: #ffffff;
     background-color: #444444;
     border: 1px solid #909090;
@@ -163,7 +163,7 @@ td {
     text-align: left;
     padding: 6px;
     text-overflow: clip;
-}
+} */
 .outlook_ul table tbody tr td {
     border: 0px solid #909090;
     padding: 2px;
