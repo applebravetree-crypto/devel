@@ -90,7 +90,7 @@
 </div>
 
 <div class="tornado_ui" style="z-index: 800; position: absolute; top: 0; height: 4%; width: 90%;">
-    <p id="totalTornadoes_ui">Tornadoes: ?</p>
+    <p id="totalTornadoes_ui">Tornados: ?</p>
 </div>
 <script>
     
@@ -101,13 +101,6 @@
     const styles_F3 = {"color": "#FF7700", "weight": 6};
     const styles_F4 = {"color": "#EE0000", "weight": 6};
     const styles_F5 = {"color": "#990077", "weight": 6};
-    const styles_FU_damage_path = {"color": "#333333", "weight": 0, "opacity": 0.4};
-    const styles_F0_damage_path = {"color": "#00CCAA", "weight": 0, "opacity": 0.4};
-    const styles_F1_damage_path = {"color": "#0066CC", "weight": 0, "opacity": 0.4};
-    const styles_F2_damage_path = {"color": "#DDBB11", "weight": 0, "opacity": 0.4};
-    const styles_F3_damage_path = {"color": "#FF7700", "weight": 0, "opacity": 0.4};
-    const styles_F4_damage_path = {"color": "#EE0000", "weight": 0, "opacity": 0.4};
-    const styles_F5_damage_path = {"color": "#990077", "weight": 0, "opacity": 0.4};
     const styles_StartMarker = {"color": "#FFFFFF", "weight": 3, "opacity": 0.6};
 
     const FU_tornadoes = L.geoJSON();
@@ -137,18 +130,19 @@
     
     const imagemap_layer = L.layerGroup();
 
-    var totalTornadoes = 0;
-    var totalDeaths = 0;
-    var totalInjuries = 0;
-    var totalOIS = 0;
-    var totalLength = 0;
-    var totalDuration = 0;
+    var totalTornadoes = 0; // how many tornadoes are loaded on the map
+    var availTornadoes = 0; // how many tornadoes get checked (total amount of archived tornadoes)
+    var totalDeaths = 0; // total deaths from all loaded tornadoes
+    var totalInjuries = 0; // total deaths from all loaded tornadoes
+    var totalOIS = 0; // total Outbreak Intensity Score earned from all loaded tornadoes
+    var totalLength = 0; // total length from all loaded tornadoes
+    var totalDuration = 0; // total duration from all loaded tornadoes
 
     const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
     });
-	const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     });
     const osmHOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
@@ -162,57 +156,57 @@
 <script src="Tornado_Filters.js"></script>
 <script src="Tornado_Constructor.js"></script>
 
-<script src="TornadoPaths/Season_001630.js"></script>
-<script src="TornadoPaths/Season_001631.js"></script>
-<script src="TornadoPaths/Season_001632.js"></script>
-<script src="TornadoPaths/Season_001633.js"></script>
-<script src="TornadoPaths/Season_001634.js"></script>
-<script src="TornadoPaths/Season_001635.js"></script>
-<script src="TornadoPaths/Season_001636.js"></script>
-<script src="TornadoPaths/Season_001637.js"></script>
-<script src="TornadoPaths/Season_001638.js"></script>
-<script src="TornadoPaths/Season_001639.js"></script>
-<script src="TornadoPaths/Season_001810.js"></script>
-<script src="TornadoPaths/Season_001811.js"></script>
-<script src="TornadoPaths/Season_001812.js"></script>
-<script src="TornadoPaths/Season_001813.js"></script>
-<script src="TornadoPaths/Season_001814.js"></script>
-<script src="TornadoPaths/Season_001815.js"></script>
-<script src="TornadoPaths/Season_001816.js"></script>
-<script src="TornadoPaths/Season_001817.js"></script>
-<script src="TornadoPaths/Season_001818.js"></script>
-<script src="TornadoPaths/Season_001819.js"></script>
-<script src="TornadoPaths/Season_001870.js"></script>
-<script src="TornadoPaths/Season_001871.js"></script>
-<script src="TornadoPaths/Season_001872.js"></script>
-<script src="TornadoPaths/Season_001873.js"></script>
-<script src="TornadoPaths/Season_001874.js"></script>
-<script src="TornadoPaths/Season_001875.js"></script>
-<script src="TornadoPaths/Season_001876.js"></script>
-<script src="TornadoPaths/Season_001877.js"></script>
-<script src="TornadoPaths/Season_001878.js"></script>
-<script src="TornadoPaths/Season_001879.js"></script>
-<script src="TornadoPaths/Season_001880.js"></script>
-<script src="TornadoPaths/Season_001881.js"></script>
-<script src="TornadoPaths/Season_001882.js"></script>
-<script src="TornadoPaths/Season_001883.js"></script>
-<script src="TornadoPaths/Season_001884.js"></script>
-<script src="TornadoPaths/Season_001885.js"></script>
-<script src="TornadoPaths/Season_001886.js"></script>
-<script src="TornadoPaths/Season_001887.js"></script>
-<script src="TornadoPaths/Season_001888.js"></script>
-<script src="TornadoPaths/Season_001889.js"></script>
-<script src="TornadoPaths/Season_001890.js"></script>
-<script src="TornadoPaths/Season_001891.js"></script>
-<script src="TornadoPaths/Season_001892.js"></script>
-<script src="TornadoPaths/Season_001893.js"></script>
-<script src="TornadoPaths/Season_001894.js"></script>
-<script src="TornadoPaths/Season_001895.js"></script>
-<script src="TornadoPaths/Season_001896.js"></script>
-<script src="TornadoPaths/Season_001897.js"></script>
-<script src="TornadoPaths/Season_001898.js"></script>
-<script src="TornadoPaths/Season_001899.js"></script>
-<script src="TornadoPaths/Season_001900.js"></script>
+<script src="TornadoPaths/Season_1630.js"></script>
+<script src="TornadoPaths/Season_1631.js"></script>
+<script src="TornadoPaths/Season_1632.js"></script>
+<script src="TornadoPaths/Season_1633.js"></script>
+<script src="TornadoPaths/Season_1634.js"></script>
+<script src="TornadoPaths/Season_1635.js"></script>
+<script src="TornadoPaths/Season_1636.js"></script>
+<script src="TornadoPaths/Season_1637.js"></script>
+<script src="TornadoPaths/Season_1638.js"></script>
+<script src="TornadoPaths/Season_1639.js"></script>
+<script src="TornadoPaths/Season_1810.js"></script>
+<script src="TornadoPaths/Season_1811.js"></script>
+<script src="TornadoPaths/Season_1812.js"></script>
+<script src="TornadoPaths/Season_1813.js"></script>
+<script src="TornadoPaths/Season_1814.js"></script>
+<script src="TornadoPaths/Season_1815.js"></script>
+<script src="TornadoPaths/Season_1816.js"></script>
+<script src="TornadoPaths/Season_1817.js"></script>
+<script src="TornadoPaths/Season_1818.js"></script>
+<script src="TornadoPaths/Season_1819.js"></script>
+<script src="TornadoPaths/Season_1870.js"></script>
+<script src="TornadoPaths/Season_1871.js"></script>
+<script src="TornadoPaths/Season_1872.js"></script>
+<script src="TornadoPaths/Season_1873.js"></script>
+<script src="TornadoPaths/Season_1874.js"></script>
+<script src="TornadoPaths/Season_1875.js"></script>
+<script src="TornadoPaths/Season_1876.js"></script>
+<script src="TornadoPaths/Season_1877.js"></script>
+<script src="TornadoPaths/Season_1878.js"></script>
+<script src="TornadoPaths/Season_1879.js"></script>
+<script src="TornadoPaths/Season_1880.js"></script>
+<script src="TornadoPaths/Season_1881.js"></script>
+<script src="TornadoPaths/Season_1882.js"></script>
+<script src="TornadoPaths/Season_1883.js"></script>
+<script src="TornadoPaths/Season_1884.js"></script>
+<script src="TornadoPaths/Season_1885.js"></script>
+<script src="TornadoPaths/Season_1886.js"></script>
+<script src="TornadoPaths/Season_1887.js"></script>
+<script src="TornadoPaths/Season_1888.js"></script>
+<script src="TornadoPaths/Season_1889.js"></script>
+<script src="TornadoPaths/Season_1890.js"></script>
+<script src="TornadoPaths/Season_1891.js"></script>
+<script src="TornadoPaths/Season_1892.js"></script>
+<script src="TornadoPaths/Season_1893.js"></script>
+<script src="TornadoPaths/Season_1894.js"></script>
+<script src="TornadoPaths/Season_1895.js"></script>
+<script src="TornadoPaths/Season_1896.js"></script>
+<script src="TornadoPaths/Season_1897.js"></script>
+<script src="TornadoPaths/Season_1898.js"></script>
+<script src="TornadoPaths/Season_1899.js"></script>
+<script src="TornadoPaths/Season_1900.js"></script>
 <script src="TornadoPaths/Season_001901.js"></script>
 <script src="TornadoPaths/Season_001902.js"></script>
 <script src="TornadoPaths/Season_001903.js"></script>
@@ -359,18 +353,23 @@
 	// });
 	// map.addControl(new Coordinates({ position: "bottomleft" }));
 
-    // seasonMIN = 2025;
-    // seasonMAX = 2026;
-    // yearMIN = 1986;
-    // yearMAX = 1987;
+    // seasonMIN = 2024;
+    // seasonMAX = 2024;
+    // yearMIN = 2026;
+    // yearMAX = 2026;
     // monthMIN = 1;
     // monthMAX = 12;
     // dayMIN = 1;
     // dayMAX = 31;
-    // locerrorMIN = 0;
-    // locerrorMAX = 2.5;
+    // locerrorMIN = 10;
+    // locerrorMAX = 10;
+    // deathsMIN = 1;
+    // deathsMAX = 0;
+    // injuriesMIN = 1;
+    // injuriesMAX = 0;
+    // tornadoTypesALLOW["T"] = false;
     // var sourcesFiltered = true
-    // var allowedSources = ["Pasillo de los Tornados - Pasado y presente | Google My Maps"]
+    // var allowedSources = ["TORNADOS E TROMBAS-D’ÁGUA NO BRASIL: MODELO DE RISCO E PROPOSTA DE ESCALA DE AVALIAÇÃO DE DANOS | Repositório da Produção Científica e Intelectual da Unicamp"]
 	const heightmap_layer = L.layerGroup();
 	const map_image = L.imageOverlay("Theirys_States_Mercator.png", [[-90, -180],[90, 180]])
 	const tileLayer = L.tileLayer('MapTiles/{z}_{x}_{y}.png')
@@ -477,6 +476,6 @@
     }
 
     var totalTornadoes_ui = document.getElementById("totalTornadoes_ui")
-    totalTornadoes_ui.innerHTML = "Tornadoes: " + totalTornadoes
+    totalTornadoes_ui.innerHTML = "Tornados: " + totalTornadoes + " / " + availTornadoes + " (" + Math.round((totalTornadoes/availTornadoes)*10000)/100 + "%)"
 </script>
 </body></html>
