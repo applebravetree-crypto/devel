@@ -28,26 +28,32 @@ var windspeedMIN = -Math.pow(2, 32);
 var windspeedMAX = Math.pow(2, 32);
 var windspeedUNK = true
 
+var sourcesFiltered = false
+var allowedSources = [""]
+
 var ratingALLOW = {
-    "U":true,
-    "0":true,
-    "1":true,
-    "2":true,
-    "3":true,
-    "4":true,
-    "5":true,
-    "6":true,
+    "U":1,
+    "0":1,
+    "1":1,
+    "2":1,
+    "3":1,
+    "4":1,
+    "5":1,
 }
 
 var timezoneALLOW = {
-    MVT:true,
-    EHR:true,
-    ESP:true,
-    ENG:true,
-    WFA:true,
-    JSA:true,
-    ERU:true,
-    CLA:true,
+    CLT:1,
+    ART:1,
+    PYT:1,
+    UYT:1,
+    BRT:1,
+    AMT:1,
+    BOL:1,
+}
+
+var tornadoTypesALLOW = {
+    "T":1,
+    "L":1,
 }
 
 var locerrorMIN = -Math.pow(2, 32);
