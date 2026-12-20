@@ -2,7 +2,6 @@ var monthNamesPor = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
 var monthNamesEsp = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 var Esp = ["Vientes", "Ancho", "Longitud", "Duración","Muertes", "Heridos", "Error de ubicación"]
 var Por = ["Ventos", "Largura", "Comprimento", "Duração", "Mortes", "Ferimentos", "Erro de localização"]
-var monthNames2 = ["January", "February", "March", "April", "May", "June", "Jovil", "Vulcana", "Minerve", "Cerese", "Brume", "Angerune"]
 var tornadoTypes = {"T": "Tornado", "L": "Landspout"}
 function tornadoClicked(e) {
     console.log(e)
@@ -75,7 +74,11 @@ function tornadoClicked(e) {
     }
     
     for (let i = 0; i < Sources.length; i++) {
-        txtSources += "[" + (i+1) + "]:<a target='_blank' href='" + Sources[i][1] + "'>" + Sources[i][0] + "</a><br>"
+        txtSources += "[" + (i+1) + "]:<a target='_blank' href='" + Sources[i][1] + "'>" + Sources[i][0] + "</a>"
+        if (Sources[i][2]) {
+            txtSources += " (Page " + Sources[i][2] + ")"
+        }
+        txtSources += "<br>"
     }
     console.log(txtSources, Sources.length)
     L.popup()
